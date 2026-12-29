@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>直流电路计算器 · 节点法与网孔法</title>
+  <link rel="stylesheet" href="style.css?v=5" />
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>直流电路计算器</h1>
+      <p>面向电路分析课程：输入电阻、独立电压源和独立电流源，用节点分析法或网孔分析法求解，并显示所列方程。</p>
+    </div>
+    <div class="badge">参考节点固定为 0</div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>1. 输入电路</h2>
+      <p class="hint">
+        极性约定：电阻电流正方向 n1 → n2；电压源 n1 为正极、n2 为负极；电流源电流从 n1 流向 n2。
+        所有电位都相对于节点 0。
+      </p>
+      <div class="example-bar" id="exampleBar"></div>
+      <div class="table-wrap">
+        <table id="elementTable">
+          <thead>
+            <tr>
+              <th>名称</th>
+              <th>类型</th>
+              <th>节点 n1</th>
+              <th>节点 n2</th>
+              <th>参数</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="row-actions">
+        <button type="button" id="addRowBtn">添加元件</button>
+        <button type="button" id="clearBtn" class="ghost">清空</button>
+      </div>
+      <div class="solve-actions">
+        <button type="button" id="solveNodalBtn">节点分析法</button>
+        <button type="button" id="solveMeshBtn">网孔分析法</button>
+        <button type="button" id="solveBothBtn" class="primary">两种方法都算</button>
+      </div>
+      <p id="errorBox" class="error hidden"></p>
+    </section>
+
+    <section class="card">
+      <h2>2. 电路示意图</h2>
+      <p class="hint">示意图根据节点连线自动生成，便于核对输入，不要求按比例画图。</p>
+      <div id="schematic" class="schematic empty">尚未输入电路</div>
+      <div id="exampleNotes" class="notes hidden"></div>
+    </section>
+  </main>
+
+  <section class="card results" id="resultsCard">
+    <h2>3. 方程与结果</h2>
+    <p class="hint">请先对照方程是否与自己作业本上的写法一致，再核对数值。电流若为负，表示实际方向与 n1 → n2 相反。</p>
+    <div id="results" class="results-body empty">尚未计算</div>
+  </section>
+
+  <footer>
+    <p>本工具只处理直流稳态电路，元件限于电阻、独立电压源和独立电流源。网孔分析默认电路为平面电路。</p>
+  </footer>
+  <script src="app.js?v=5"></script>
+</body>
+</html>
